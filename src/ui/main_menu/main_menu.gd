@@ -1,14 +1,15 @@
 extends Control
 
-@onready var grid_container: GridContainer = $UI/GridPanel/GridMargin/GridContainer
-@onready var stars_label: Label            = $UI/TopBar/StarsPanel/Mg/Row/StarsLabel
-@onready var settings_btn: TextureButton   = $UI/TopBar/SettingsButton
-@onready var log_btn: TextureButton        = $UI/BottomBar/LogButton
-@onready var main_btn: TextureButton       = $UI/BottomBar/MainActionButton
-@onready var ach_btn: TextureButton        = $UI/BottomBar/AchievementsButton
+@onready var grid_container: GridContainer = $CenterWrapper/MainCanvas/GridPanel/GridMargin/GridContainer
+@onready var settings_btn: TextureButton   = $CenterWrapper/MainCanvas/SettingsButton
+@onready var trophy_btn: TextureButton     = $CenterWrapper/MainCanvas/TrophyButton
+@onready var log_btn: TextureButton        = $CenterWrapper/MainCanvas/BottomBar/LogButton
+@onready var main_btn: TextureButton       = $CenterWrapper/MainCanvas/BottomBar/MainActionButton
+@onready var ach_btn: TextureButton        = $CenterWrapper/MainCanvas/BottomBar/AchievementsButton
+@onready var flask_icon: TextureRect       = $CenterWrapper/MainCanvas/BottomBar/FlaskIcon
 @onready var settings_dialog: Window       = $SettingsDialog
-@onready var boy: TextureRect              = $BoyScientist
-@onready var monster: TextureRect          = $PurpleMonster
+@onready var boy: TextureRect              = $CenterWrapper/MainCanvas/BoyScientist
+@onready var monster: TextureRect          = $CenterWrapper/MainCanvas/PurpleMonster
 
 const CARD = preload("res://src/ui/components/experiment_card.tscn")
 
@@ -19,6 +20,11 @@ func _ready() -> void:
 	settings_btn.pressed.connect(_on_settings)
 	settings_btn.mouse_entered.connect(_on_settings_hover)
 	settings_btn.mouse_exited.connect(_on_settings_unhover)
+
+	if trophy_btn:
+		trophy_btn.pressed.connect(_on_ach)
+		trophy_btn.mouse_entered.connect(func(): _hover(trophy_btn))
+		trophy_btn.mouse_exited.connect(func(): _unhover(trophy_btn))
 
 	log_btn.pressed.connect(_on_log)
 	log_btn.mouse_entered.connect(_on_log_hover)
@@ -33,8 +39,8 @@ func _ready() -> void:
 	ach_btn.mouse_exited.connect(_on_ach_unhover)
 
 	_populate()
-	_update_stars()
 	_start_mascots()
+	_start_flask_idle()
 
 func _on_settings_hover() -> void:
 	_hover(settings_btn)
@@ -50,9 +56,17 @@ func _on_log_unhover() -> void:
 
 func _on_main_hover() -> void:
 	_hover(main_btn)
+	if flask_icon:
+		var tw = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(flask_icon, "scale", Vector2(1.18, 1.18), 0.12)
+		tw.parallel().tween_property(flask_icon, "rotation", 0.34, 0.12)
 
 func _on_main_unhover() -> void:
 	_unhover(main_btn)
+	if flask_icon:
+		var tw = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(flask_icon, "scale", Vector2(1.0, 1.0), 0.12)
+		tw.parallel().tween_property(flask_icon, "rotation", 0.20, 0.12)
 
 func _on_ach_hover() -> void:
 	_hover(ach_btn)
@@ -66,7 +80,7 @@ func _hover(b: Control) -> void:
 	var tw = create_tween()
 	tw.set_trans(Tween.TRANS_BACK)
 	tw.set_ease(Tween.EASE_OUT)
-	tw.tween_property(b, "scale", Vector2(1.08, 1.08), 0.12)
+	tw.tween_property(b, "scale", Vector2(1.06, 1.06), 0.12)
 
 func _unhover(b: Control) -> void:
 	var tw = create_tween()
@@ -76,23 +90,25 @@ func _unhover(b: Control) -> void:
 
 func _start_mascots() -> void:
 	if boy:
-		boy.pivot_offset = Vector2(boy.size.x * 0.5, boy.size.y * 0.5)
 		var tw_boy = create_tween().set_loops()
 		tw_boy.set_trans(Tween.TRANS_SINE)
 		tw_boy.set_ease(Tween.EASE_IN_OUT)
-		tw_boy.tween_property(boy, "scale", Vector2(1.05, 1.05), 2.1)
-		tw_boy.tween_property(boy, "scale", Vector2(0.97, 0.97), 2.1)
+		tw_boy.tween_property(boy, "scale", Vector2(1.04, 1.04), 2.2)
+		tw_boy.tween_property(boy, "scale", Vector2(0.97, 0.97), 2.2)
 	if monster:
-		monster.pivot_offset = Vector2(monster.size.x * 0.5, monster.size.y * 0.5)
 		var tw_mon = create_tween().set_loops()
 		tw_mon.set_trans(Tween.TRANS_SINE)
 		tw_mon.set_ease(Tween.EASE_IN_OUT)
-		tw_mon.tween_property(monster, "scale", Vector2(1.06, 1.06), 1.7)
-		tw_mon.tween_property(monster, "scale", Vector2(0.96, 0.96), 1.7)
+		tw_mon.tween_property(monster, "scale", Vector2(1.05, 1.05), 1.8)
+		tw_mon.tween_property(monster, "scale", Vector2(0.96, 0.96), 1.8)
 
-func _update_stars() -> void:
-	if stars_label:
-		stars_label.text = str(SaveSystem.data.get("stars", 0))
+func _start_flask_idle() -> void:
+	if flask_icon:
+		var tw = create_tween().set_loops()
+		tw.set_trans(Tween.TRANS_SINE)
+		tw.set_ease(Tween.EASE_IN_OUT)
+		tw.tween_property(flask_icon, "rotation", 0.12, 1.4)
+		tw.tween_property(flask_icon, "rotation", 0.28, 1.4)
 
 func _populate() -> void:
 	for c in grid_container.get_children():
