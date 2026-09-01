@@ -1,0 +1,158 @@
+extends Control
+
+@onready var grid_container: GridContainer = $UI/GridPanel/GridMargin/GridContainer
+@onready var stars_label: Label            = $UI/TopBar/StarsPanel/Mg/Row/StarsLabel
+@onready var settings_btn: TextureButton   = $UI/TopBar/SettingsButton
+@onready var log_btn: TextureButton        = $UI/BottomBar/LogButton
+@onready var main_btn: TextureButton       = $UI/BottomBar/MainActionButton
+@onready var ach_btn: TextureButton        = $UI/BottomBar/AchievementsButton
+@onready var settings_dialog: Window       = $SettingsDialog
+@onready var boy: TextureRect              = $BoyScientist
+@onready var monster: TextureRect          = $PurpleMonster
+
+const CARD = preload("res://src/ui/components/experiment_card.tscn")
+
+var selected_id: String = ""
+var cards: Dictionary = {}
+
+func _ready() -> void:
+	settings_btn.pressed.connect(_on_settings)
+	settings_btn.mouse_entered.connect(_on_settings_hover)
+	settings_btn.mouse_exited.connect(_on_settings_unhover)
+
+	log_btn.pressed.connect(_on_log)
+	log_btn.mouse_entered.connect(_on_log_hover)
+	log_btn.mouse_exited.connect(_on_log_unhover)
+
+	main_btn.pressed.connect(_on_main_action)
+	main_btn.mouse_entered.connect(_on_main_hover)
+	main_btn.mouse_exited.connect(_on_main_unhover)
+
+	ach_btn.pressed.connect(_on_ach)
+	ach_btn.mouse_entered.connect(_on_ach_hover)
+	ach_btn.mouse_exited.connect(_on_ach_unhover)
+
+	_populate()
+	_update_stars()
+	_start_mascots()
+
+func _on_settings_hover() -> void:
+	_hover(settings_btn)
+
+func _on_settings_unhover() -> void:
+	_unhover(settings_btn)
+
+func _on_log_hover() -> void:
+	_hover(log_btn)
+
+func _on_log_unhover() -> void:
+	_unhover(log_btn)
+
+func _on_main_hover() -> void:
+	_hover(main_btn)
+
+func _on_main_unhover() -> void:
+	_unhover(main_btn)
+
+func _on_ach_hover() -> void:
+	_hover(ach_btn)
+
+func _on_ach_unhover() -> void:
+	_unhover(ach_btn)
+
+func _hover(b: Control) -> void:
+	if AudioManager:
+		AudioManager.play_sfx("button_hover")
+	var tw = create_tween()
+	tw.set_trans(Tween.TRANS_BACK)
+	tw.set_ease(Tween.EASE_OUT)
+	tw.tween_property(b, "scale", Vector2(1.08, 1.08), 0.12)
+
+func _unhover(b: Control) -> void:
+	var tw = create_tween()
+	tw.set_trans(Tween.TRANS_CUBIC)
+	tw.set_ease(Tween.EASE_OUT)
+	tw.tween_property(b, "scale", Vector2(1.0, 1.0), 0.12)
+
+func _start_mascots() -> void:
+	if boy:
+		boy.pivot_offset = Vector2(boy.size.x * 0.5, boy.size.y * 0.5)
+		var tw_boy = create_tween().set_loops()
+		tw_boy.set_trans(Tween.TRANS_SINE)
+		tw_boy.set_ease(Tween.EASE_IN_OUT)
+		tw_boy.tween_property(boy, "scale", Vector2(1.05, 1.05), 2.1)
+		tw_boy.tween_property(boy, "scale", Vector2(0.97, 0.97), 2.1)
+	if monster:
+		monster.pivot_offset = Vector2(monster.size.x * 0.5, monster.size.y * 0.5)
+		var tw_mon = create_tween().set_loops()
+		tw_mon.set_trans(Tween.TRANS_SINE)
+		tw_mon.set_ease(Tween.EASE_IN_OUT)
+		tw_mon.tween_property(monster, "scale", Vector2(1.06, 1.06), 1.7)
+		tw_mon.tween_property(monster, "scale", Vector2(0.96, 0.96), 1.7)
+
+func _update_stars() -> void:
+	if stars_label:
+		stars_label.text = str(SaveSystem.data.get("stars", 0))
+
+func _populate() -> void:
+	for c in grid_container.get_children():
+		c.queue_free()
+	cards.clear()
+	var i: int = 1
+	for exp_id in GameManager.EXPERIMENTS:
+		var card = CARD.instantiate()
+		grid_container.add_child(card)
+		card.setup(exp_id, "", i)
+		card.card_clicked.connect(_on_card)
+		cards[exp_id] = card
+		i += 1
+
+func _on_card(exp_id: String) -> void:
+	if selected_id == exp_id:
+		_launch(exp_id)
+	else:
+		selected_id = exp_id
+		for id in cards:
+			cards[id].set_selected(id == exp_id)
+		_react_mascots()
+
+func _react_mascots() -> void:
+	for m in [boy, monster]:
+		if m:
+			var tw = create_tween()
+			tw.set_trans(Tween.TRANS_BACK)
+			tw.set_ease(Tween.EASE_OUT)
+			tw.tween_property(m, "scale", Vector2(1.10, 1.10), 0.1)
+			tw.tween_property(m, "scale", Vector2(1.0, 1.0), 0.16)
+
+func _on_main_action() -> void:
+	if AudioManager:
+		AudioManager.play_sfx("button_click")
+	var target: String = ""
+	if selected_id != "":
+		target = selected_id
+	elif GameManager.EXPERIMENTS.size() > 0:
+		target = GameManager.EXPERIMENTS.keys()[0]
+	if target != "":
+		_launch(target)
+
+func _launch(exp_id: String) -> void:
+	if AudioManager:
+		AudioManager.play_sfx("button_click")
+	GameManager.start_experiment(exp_id)
+
+func _on_ach() -> void:
+	if AudioManager:
+		AudioManager.play_sfx("button_click")
+	GameManager.change_scene("res://src/ui/achievements_screen/achievements_screen.tscn")
+
+func _on_log() -> void:
+	if AudioManager:
+		AudioManager.play_sfx("button_click")
+	GameManager.change_scene("res://src/ui/experiment_log/experiment_log.tscn")
+
+func _on_settings() -> void:
+	if AudioManager:
+		AudioManager.play_sfx("button_click")
+	if settings_dialog:
+		settings_dialog.popup_centered()
