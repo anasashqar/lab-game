@@ -7,9 +7,15 @@ extends Control
 func _ready() -> void:
 	if back_button:
 		back_button.pressed.connect(_on_back_pressed)
+		back_button.mouse_entered.connect(func():
+			if AudioManager:
+				AudioManager.play_sfx("button_hover")
+		)
 	populate_achievements()
 
 func _on_back_pressed() -> void:
+	if AudioManager:
+		AudioManager.play_sfx("back")
 	GameManager.open_main_menu()
 
 func populate_achievements() -> void:

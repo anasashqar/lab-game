@@ -23,17 +23,26 @@ func _ready() -> void:
 		sfx_slider.value_changed.connect(_on_sfx_slider_changed)
 
 func _on_close_requested() -> void:
+	if AudioManager:
+		AudioManager.play_sfx("back")
 	hide()
 
 func _on_master_slider_changed(value: float) -> void:
 	SaveSystem.data["settings"]["master_volume"] = value
-	AudioManager.set_master_volume(value)
+	if AudioManager:
+		AudioManager.set_master_volume(value)
+		AudioManager.play_sfx("slider_tick", 1.0, 0.0, -6.0)
 	SaveSystem.save_game()
 
 func _on_music_slider_changed(value: float) -> void:
 	SaveSystem.data["settings"]["music_volume"] = value
+	if AudioManager:
+		AudioManager.set_music_volume(value)
 	SaveSystem.save_game()
 
 func _on_sfx_slider_changed(value: float) -> void:
 	SaveSystem.data["settings"]["sfx_volume"] = value
+	if AudioManager:
+		AudioManager.set_sfx_volume(value)
+		AudioManager.play_sfx("slider_tick", 1.0, 0.0, -6.0)
 	SaveSystem.save_game()

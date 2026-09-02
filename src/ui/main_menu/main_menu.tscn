@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://mainmenu01"]
 
-[ext_resource type="Script" path="res://src/ui/main_menu/main_menu.gd" id="1_mainmenu"]
-[ext_resource type="PackedScene" path="res://src/ui/settings_popup/settings_dialog.tscn" id="2_settings"]
-[ext_resource type="Texture2D" path="res://assets/ui/backgrounds/main_background.png" id="3_bg"]
-[ext_resource type="Texture2D" path="res://assets/ui/banners/logo_mokhtabari.png" id="4_logo"]
-[ext_resource type="Texture2D" path="res://assets/ui/banners/banner_purple_ribbon.png" id="5_ribbon"]
-[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_trophy_gold.png" id="6_trophy_btn"]
-[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_settings_purple.png" id="7_settings_btn"]
-[ext_resource type="Texture2D" path="res://assets/ui/characters/char_boy_scientist.png" id="8_boy"]
-[ext_resource type="Texture2D" path="res://assets/ui/characters/char_purple_monster.png" id="9_monster"]
-[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_small_pink.png" id="10_pink_btn"]
-[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_main_green.png" id="11_green_btn"]
-[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_small_blue.png" id="12_blue_btn"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_red_book.png" id="13_book"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_flask_blue.png" id="14_flask"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_yellow_star.png" id="15_star_ico"]
-[ext_resource type="FontFile" path="res://assets/fonts/koodb.ttf" id="16_font"]
+[ext_resource type="Script" uid="uid://bew0fmofvx1m3" path="res://src/ui/main_menu/main_menu.gd" id="1_mainmenu"]
+[ext_resource type="PackedScene" uid="uid://wry1o8o78dia" path="res://src/ui/settings_popup/settings_dialog.tscn" id="2_settings"]
+[ext_resource type="Texture2D" uid="uid://btb1w8j5pyvgk" path="res://assets/ui/backgrounds/main_background.png" id="3_bg"]
+[ext_resource type="Texture2D" uid="uid://dl7yadg5u6wvd" path="res://assets/ui/banners/logo_mokhtabari.png" id="4_logo"]
+[ext_resource type="Texture2D" uid="uid://hyvwqpi3aivv" path="res://assets/ui/banners/banner_purple_ribbon.png" id="5_ribbon"]
+[ext_resource type="Texture2D" uid="uid://cvovny05lcvn8" path="res://assets/ui/buttons/btn_trophy_gold.png" id="6_trophy_btn"]
+[ext_resource type="Texture2D" uid="uid://xj5d46xbg2u1" path="res://assets/ui/buttons/btn_settings_purple.png" id="7_settings_btn"]
+[ext_resource type="Texture2D" uid="uid://bh5b7q5tlimno" path="res://assets/ui/characters/char_boy_scientist.png" id="8_boy"]
+[ext_resource type="Texture2D" uid="uid://bv0fy8r7pvttr" path="res://assets/ui/characters/char_purple_monster.png" id="9_monster"]
+[ext_resource type="Texture2D" uid="uid://qsg4yw2nlgap" path="res://assets/ui/buttons/btn_small_pink.png" id="10_pink_btn"]
+[ext_resource type="Texture2D" uid="uid://c4ovnof0jk4p7" path="res://assets/ui/buttons/btn_main_green.png" id="11_green_btn"]
+[ext_resource type="Texture2D" uid="uid://cb6tqj2v1gbcs" path="res://assets/ui/buttons/btn_small_blue.png" id="12_blue_btn"]
+[ext_resource type="Texture2D" uid="uid://fx7jpq0yxk5r" path="res://assets/ui/icons/icon_red_book.png" id="13_book"]
+[ext_resource type="Texture2D" uid="uid://rq07im4eto23" path="res://assets/ui/icons/icon_flask_blue.png" id="14_flask"]
+[ext_resource type="Texture2D" uid="uid://dc46tj8gbkcmk" path="res://assets/ui/icons/icon_yellow_star.png" id="15_star_ico"]
+[ext_resource type="FontFile" uid="uid://c7xddkbbnf2ry" path="res://assets/fonts/Cairo-Bold.ttf" id="16_font"]
 
 [sub_resource type="StyleBoxFlat" id="SB_glass"]
 bg_color = Color(0.1, 0.22, 0.5, 0.38)
@@ -31,7 +31,7 @@ corner_radius_bottom_left = 28
 shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 14
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=796108053]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,7 +40,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mainmenu")
 
-[node name="BG" type="TextureRect" parent="."]
+[node name="BG" type="TextureRect" parent="." unique_id=1346663687]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,61 +51,61 @@ texture = ExtResource("3_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="CenterWrapper" type="CenterContainer" parent="."]
+[node name="MainCanvas" type="Control" parent="." unique_id=960306930]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -360.0
+offset_right = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MainCanvas" type="Control" parent="CenterWrapper"]
-custom_minimum_size = Vector2(720, 1280)
-layout_mode = 2
-
-[node name="SettingsButton" type="TextureButton" parent="CenterWrapper/MainCanvas"]
-custom_minimum_size = Vector2(76, 76)
+[node name="SettingsButton" type="TextureButton" parent="MainCanvas" unique_id=1012967080]
+custom_minimum_size = Vector2(82, 82)
 layout_mode = 1
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 96.0
-offset_bottom = 96.0
-pivot_offset = Vector2(38, 38)
+offset_left = 30.0
+offset_top = 34.0
+offset_right = 112.0
+offset_bottom = 116.0
+pivot_offset = Vector2(41, 41)
 texture_normal = ExtResource("7_settings_btn")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="TrophyButton" type="TextureButton" parent="CenterWrapper/MainCanvas"]
-custom_minimum_size = Vector2(76, 76)
+[node name="TrophyButton" type="TextureButton" parent="MainCanvas" unique_id=160887960]
+custom_minimum_size = Vector2(82, 82)
 layout_mode = 1
-offset_left = 624.0
-offset_top = 20.0
-offset_right = 700.0
-offset_bottom = 96.0
-pivot_offset = Vector2(38, 38)
+offset_left = 608.0
+offset_top = 34.0
+offset_right = 690.0
+offset_bottom = 116.0
+pivot_offset = Vector2(41, 41)
 texture_normal = ExtResource("6_trophy_btn")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="LogoTexture" type="TextureRect" parent="CenterWrapper/MainCanvas"]
+[node name="LogoTexture" type="TextureRect" parent="MainCanvas" unique_id=1436336527]
 layout_mode = 1
 offset_left = 135.0
-offset_top = 45.0
+offset_top = 38.0
 offset_right = 585.0
-offset_bottom = 210.0
+offset_bottom = 202.0
 pivot_offset = Vector2(225, 82)
 texture = ExtResource("4_logo")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RibbonContainer" type="Control" parent="CenterWrapper/MainCanvas"]
+[node name="RibbonContainer" type="Control" parent="MainCanvas" unique_id=1740179121]
 layout_mode = 1
+anchors_preset = 0
 offset_left = 160.0
-offset_top = 185.0
+offset_top = 178.0
 offset_right = 560.0
-offset_bottom = 255.0
+offset_bottom = 248.0
 
-[node name="RibbonTex" type="TextureRect" parent="CenterWrapper/MainCanvas/RibbonContainer"]
+[node name="RibbonTex" type="TextureRect" parent="MainCanvas/RibbonContainer" unique_id=1286041470]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,104 +116,90 @@ texture = ExtResource("5_ribbon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RibbonLabel" type="Label" parent="CenterWrapper/MainCanvas/RibbonContainer"]
+[node name="BoyScientist" type="TextureRect" parent="MainCanvas" unique_id=1715332415]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 2.0
-offset_bottom = -2.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("16_font")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 25
-text = "تجربة. اكتشف. افهم !"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BoyScientist" type="TextureRect" parent="CenterWrapper/MainCanvas"]
-layout_mode = 1
-offset_left = 20.0
-offset_top = 195.0
-offset_right = 380.0
-offset_bottom = 475.0
-pivot_offset = Vector2(180, 140)
-mouse_filter = 2
+offset_left = 18.0
+offset_top = 196.0
+offset_right = 388.0
+offset_bottom = 486.0
+pivot_offset = Vector2(185, 145)
+mouse_filter = 0
 texture = ExtResource("8_boy")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PurpleMonster" type="TextureRect" parent="CenterWrapper/MainCanvas"]
+[node name="PurpleMonster" type="TextureRect" parent="MainCanvas" unique_id=1559571445]
 layout_mode = 1
-offset_left = 370.0
-offset_top = 225.0
-offset_right = 700.0
-offset_bottom = 475.0
-pivot_offset = Vector2(165, 125)
-mouse_filter = 2
+offset_left = 383.0
+offset_top = 238.0
+offset_right = 723.0
+offset_bottom = 502.0
+pivot_offset = Vector2(170, 132)
+mouse_filter = 0
 texture = ExtResource("9_monster")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="GridPanel" type="PanelContainer" parent="CenterWrapper/MainCanvas"]
+[node name="GridPanel" type="PanelContainer" parent="MainCanvas" unique_id=344882527]
 layout_mode = 1
-offset_left = 16.0
-offset_top = 450.0
-offset_right = 704.0
-offset_bottom = 1105.0
+offset_left = 18.0
+offset_top = 480.0
+offset_right = 702.0
+offset_bottom = 1060.0
 theme_override_styles/panel = SubResource("SB_glass")
 
-[node name="GridMargin" type="MarginContainer" parent="CenterWrapper/MainCanvas/GridPanel"]
+[node name="GridMargin" type="MarginContainer" parent="MainCanvas/GridPanel" unique_id=1650850158]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
-[node name="GridContainer" type="GridContainer" parent="CenterWrapper/MainCanvas/GridPanel/GridMargin"]
+[node name="GridContainer" type="GridContainer" parent="MainCanvas/GridPanel/GridMargin" unique_id=1036119786]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 14
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
 columns = 3
 
-[node name="BottomBar" type="Control" parent="CenterWrapper/MainCanvas"]
+[node name="BottomBar" type="Control" parent="MainCanvas" unique_id=267629557]
 layout_mode = 1
-offset_left = 16.0
-offset_top = 1120.0
-offset_right = 704.0
-offset_bottom = 1245.0
-clip_contents = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -178.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
 
-[node name="LogButton" type="TextureButton" parent="CenterWrapper/MainCanvas/BottomBar"]
+[node name="LogButton" type="TextureButton" parent="MainCanvas/BottomBar" unique_id=386288154]
 layout_mode = 1
-offset_left = 0.0
-offset_top = 6.0
-offset_right = 120.0
-offset_bottom = 118.0
-pivot_offset = Vector2(60, 56)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 26.0
+offset_top = -60.0
+offset_right = 146.0
+offset_bottom = 60.0
+grow_vertical = 2
+pivot_offset = Vector2(60, 60)
 texture_normal = ExtResource("10_pink_btn")
 ignore_texture_size = true
 stretch_mode = 5
-clip_contents = false
 
-[node name="BookIcon" type="TextureRect" parent="CenterWrapper/MainCanvas/BottomBar/LogButton"]
+[node name="BookIcon" type="TextureRect" parent="MainCanvas/BottomBar/LogButton" unique_id=809586584]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -30.0
-offset_top = -36.0
-offset_right = 30.0
-offset_bottom = 14.0
+offset_left = 18.0
+offset_top = -68.0
+offset_right = 74.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -221,83 +207,118 @@ texture = ExtResource("13_book")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LogLabel" type="Label" parent="CenterWrapper/MainCanvas/BottomBar/LogButton"]
+[node name="LogLabel" type="Label" parent="MainCanvas/BottomBar/LogButton" unique_id=707789315]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -30.0
-offset_bottom = -4.0
+offset_left = 6.0
+offset_top = -77.0
+offset_right = -9.0
+offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("16_font")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_colors/font_outline_color = Color(0.48, 0.08, 0.28, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("16_font")
+theme_override_font_sizes/font_size = 18
 text = "سجل التجارب"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MainActionButton" type="TextureButton" parent="CenterWrapper/MainCanvas/BottomBar"]
-layout_mode = 1
-offset_left = 130.0
-offset_top = 6.0
-offset_right = 558.0
-offset_bottom = 118.0
-pivot_offset = Vector2(214, 56)
-texture_normal = ExtResource("11_green_btn")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="ActionLabel" type="Label" parent="CenterWrapper/MainCanvas/BottomBar/MainActionButton"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 20.0
-offset_right = -64.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("16_font")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.98)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 35
-text = "اختر تجربة"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="AchievementsButton" type="TextureButton" parent="CenterWrapper/MainCanvas/BottomBar"]
-layout_mode = 1
-offset_left = 568.0
-offset_top = 6.0
-offset_right = 688.0
-offset_bottom = 118.0
-pivot_offset = Vector2(60, 56)
-texture_normal = ExtResource("12_blue_btn")
-ignore_texture_size = true
-stretch_mode = 5
-clip_contents = false
-
-[node name="StarIcon2" type="TextureRect" parent="CenterWrapper/MainCanvas/BottomBar/AchievementsButton"]
+[node name="MainActionButton" type="TextureButton" parent="MainCanvas/BottomBar" unique_id=919679427]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -30.0
-offset_top = -36.0
-offset_right = 30.0
-offset_bottom = 14.0
+offset_left = -200.0
+offset_top = -56.0
+offset_right = 200.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(200, 56)
+texture_normal = ExtResource("11_green_btn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ActionLabel" type="Label" parent="MainCanvas/BottomBar/MainActionButton" unique_id=112142367]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -7.0
+offset_right = -56.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.98)
+theme_override_colors/font_outline_color = Color(0.1, 0.36, 0.08, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("16_font")
+theme_override_font_sizes/font_size = 34
+text = "اختر تجربة"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlaskIcon" type="TextureRect" parent="MainCanvas/BottomBar/MainActionButton" unique_id=624820351]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.94400007
+anchor_top = 0.25800002
+anchor_right = 0.94400007
+anchor_bottom = 0.25800002
+offset_left = -78.11267
+offset_top = -39.89599
+offset_right = 1.3999634
+offset_bottom = 48.64869
+grow_horizontal = 0
+grow_vertical = 2
+rotation = 0.16
+pivot_offset = Vector2(60, 61)
+mouse_filter = 2
+texture = ExtResource("14_flask")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AchievementsButton" type="TextureButton" parent="MainCanvas/BottomBar" unique_id=1843084175]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -146.0
+offset_top = -60.0
+offset_right = -26.0
+offset_bottom = 60.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset = Vector2(60, 60)
+texture_normal = ExtResource("12_blue_btn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="StarIcon2" type="TextureRect" parent="MainCanvas/BottomBar/AchievementsButton" unique_id=1917205081]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 12.0
+offset_top = -62.0
+offset_right = 57.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -305,40 +326,27 @@ texture = ExtResource("15_star_ico")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="AchLabel" type="Label" parent="CenterWrapper/MainCanvas/BottomBar/AchievementsButton"]
+[node name="AchLabel" type="Label" parent="MainCanvas/BottomBar/AchievementsButton" unique_id=1234651282]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -30.0
-offset_bottom = -4.0
+offset_left = 4.0
+offset_top = -83.0
+offset_right = -4.0
+offset_bottom = -48.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("16_font")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.24, 0.52, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("16_font")
+theme_override_font_sizes/font_size = 18
 text = "إنجازاتي"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FlaskIcon" type="TextureRect" parent="CenterWrapper/MainCanvas/BottomBar"]
-layout_mode = 1
-offset_left = 485.0
-offset_top = -14.0
-offset_right = 600.0
-offset_bottom = 126.0
-rotation = 0.18
-pivot_offset = Vector2(57, 70)
-mouse_filter = 2
-texture = ExtResource("14_flask")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="SettingsDialog" parent="." instance=ExtResource("2_settings")]
-visible = false
+[node name="SettingsDialog" parent="." unique_id=220496609 instance=ExtResource("2_settings")]

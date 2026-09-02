@@ -1,15 +1,15 @@
 extends Control
 
-@onready var grid_container: GridContainer = $CenterWrapper/MainCanvas/GridPanel/GridMargin/GridContainer
-@onready var settings_btn: TextureButton   = $CenterWrapper/MainCanvas/SettingsButton
-@onready var trophy_btn: TextureButton     = $CenterWrapper/MainCanvas/TrophyButton
-@onready var log_btn: TextureButton        = $CenterWrapper/MainCanvas/BottomBar/LogButton
-@onready var main_btn: TextureButton       = $CenterWrapper/MainCanvas/BottomBar/MainActionButton
-@onready var ach_btn: TextureButton        = $CenterWrapper/MainCanvas/BottomBar/AchievementsButton
-@onready var flask_icon: TextureRect       = $CenterWrapper/MainCanvas/BottomBar/FlaskIcon
+@onready var grid_container: GridContainer = $MainCanvas/GridPanel/GridMargin/GridContainer
+@onready var settings_btn: TextureButton   = $MainCanvas/SettingsButton
+@onready var trophy_btn: TextureButton     = $MainCanvas/TrophyButton
+@onready var log_btn: TextureButton        = $MainCanvas/BottomBar/LogButton
+@onready var main_btn: TextureButton       = $MainCanvas/BottomBar/MainActionButton
+@onready var ach_btn: TextureButton        = $MainCanvas/BottomBar/AchievementsButton
+@onready var flask_icon: TextureRect       = $MainCanvas/BottomBar/MainActionButton/FlaskIcon
 @onready var settings_dialog: Window       = $SettingsDialog
-@onready var boy: TextureRect              = $CenterWrapper/MainCanvas/BoyScientist
-@onready var monster: TextureRect          = $CenterWrapper/MainCanvas/PurpleMonster
+@onready var boy: TextureRect              = $MainCanvas/BoyScientist
+@onready var monster: TextureRect          = $MainCanvas/PurpleMonster
 
 const CARD = preload("res://src/ui/components/experiment_card.tscn")
 
@@ -38,9 +38,26 @@ func _ready() -> void:
 	ach_btn.mouse_entered.connect(_on_ach_hover)
 	ach_btn.mouse_exited.connect(_on_ach_unhover)
 
+	if boy:
+		boy.gui_input.connect(func(ev): _on_mascot_input(ev, boy))
+	if monster:
+		monster.gui_input.connect(func(ev): _on_mascot_input(ev, monster))
+
 	_populate()
 	_start_mascots()
 	_start_flask_idle()
+
+	if AudioManager:
+		AudioManager.play_default_bgm()
+
+func _on_mascot_input(ev: InputEvent, mascot: TextureRect) -> void:
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed:
+		if AudioManager:
+			AudioManager.play_sfx("mascot_boing", 1.0, 0.08)
+		var tw = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(mascot, "scale", Vector2(1.22, 0.82), 0.08)
+		tw.tween_property(mascot, "scale", Vector2(0.92, 1.15), 0.12)
+		tw.tween_property(mascot, "scale", Vector2(1.0, 1.0), 0.15)
 
 func _on_settings_hover() -> void:
 	_hover(settings_btn)
@@ -122,6 +139,10 @@ func _populate() -> void:
 		card.card_clicked.connect(_on_card)
 		cards[exp_id] = card
 		i += 1
+	if cards.size() > 0:
+		var first_id = GameManager.EXPERIMENTS.keys()[0]
+		selected_id = first_id
+		cards[first_id].set_selected(true)
 
 func _on_card(exp_id: String) -> void:
 	if selected_id == exp_id:
@@ -130,6 +151,8 @@ func _on_card(exp_id: String) -> void:
 		selected_id = exp_id
 		for id in cards:
 			cards[id].set_selected(id == exp_id)
+		if AudioManager:
+			AudioManager.play_sfx("card_select")
 		_react_mascots()
 
 func _react_mascots() -> void:
@@ -142,8 +165,6 @@ func _react_mascots() -> void:
 			tw.tween_property(m, "scale", Vector2(1.0, 1.0), 0.16)
 
 func _on_main_action() -> void:
-	if AudioManager:
-		AudioManager.play_sfx("button_click")
 	var target: String = ""
 	if selected_id != "":
 		target = selected_id
@@ -154,7 +175,7 @@ func _on_main_action() -> void:
 
 func _launch(exp_id: String) -> void:
 	if AudioManager:
-		AudioManager.play_sfx("button_click")
+		AudioManager.play_sfx("card_open")
 	GameManager.start_experiment(exp_id)
 
 func _on_ach() -> void:

@@ -33,7 +33,7 @@ window/handheld/orientation="portrait"
 [gui]
 
 theme/custom="res://assets/ui/themes/main_theme.tres"
-theme/custom_font="res://assets/fonts/koodb.ttf"
+theme/custom_font="res://assets/fonts/Cairo-Bold.ttf"
 
 [internationalization]
 

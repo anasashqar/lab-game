@@ -9,56 +9,74 @@ signal card_clicked(experiment_id: String)
 @onready var select_border: Panel         = $SelectBorder
 @onready var icon_rect: TextureRect       = $IconRect
 @onready var title_label: Label           = $TextContainer/TitleLabel
-@onready var subtitle_label: Label        = $TextContainer/SubtitleLabel
 @onready var number_label: Label          = $BadgePanel/NumberLabel
 
 const CONFIGS: Dictionary = {
 	"01_buoyancy": {
 		"n": 1,
 		"title": "الطفو",
-		"subtitle": "(تجربة أرخميدس)",
 		"icon": "res://assets/ui/icons/exp_paper_boat.png",
-		"bg_texture": "res://assets/ui/cards/card_bg_blue.png"
+		"bg_texture": "res://assets/ui/cards/card_bg_blue.png",
+		"outline_color": Color(0.04, 0.22, 0.44, 1),
+		"badge_color": Color(0.08, 0.28, 0.65, 1),
+		"glow_color": Color(0.15, 0.70, 1.0, 0.9),
+		"border_color": Color(0.75, 0.95, 1.0, 1.0)
 	},
 	"02_ph_scale": {
 		"n": 2,
 		"title": "الأس الهيدروجيني",
-		"subtitle": "(حمضي . متعادل . قاعدي)",
 		"icon": "res://assets/ui/icons/exp_test_tubes.png",
-		"bg_texture": "res://assets/ui/cards/card_bg_green.png"
+		"bg_texture": "res://assets/ui/cards/card_bg_green.png",
+		"outline_color": Color(0.12, 0.34, 0.10, 1),
+		"badge_color": Color(0.14, 0.45, 0.14, 1),
+		"glow_color": Color(0.35, 1.0, 0.30, 0.9),
+		"border_color": Color(0.80, 1.0, 0.80, 1.0)
 	},
 	"03_static_electricity": {
 		"n": 3,
 		"title": "الكهرباء الساكنة",
-		"subtitle": "(البالونات والشحنات)",
 		"icon": "res://assets/ui/icons/exp_static_balloon.png",
-		"bg_texture": "res://assets/ui/cards/card_bg_orange.png"
+		"bg_texture": "res://assets/ui/cards/card_bg_orange.png",
+		"outline_color": Color(0.54, 0.24, 0.0, 1),
+		"badge_color": Color(0.72, 0.32, 0.0, 1),
+		"glow_color": Color(1.0, 0.72, 0.08, 0.9),
+		"border_color": Color(1.0, 0.93, 0.70, 1.0)
 	},
 	"04_color_vision": {
 		"n": 4,
 		"title": "رؤية الألوان",
-		"subtitle": "(كيف يراها الدماغ)",
 		"icon": "res://assets/ui/icons/exp_brain_prism.png",
-		"bg_texture": "res://assets/ui/cards/card_bg_pink.png"
+		"bg_texture": "res://assets/ui/cards/card_bg_pink.png",
+		"outline_color": Color(0.48, 0.07, 0.29, 1),
+		"badge_color": Color(0.65, 0.12, 0.40, 1),
+		"glow_color": Color(1.0, 0.30, 0.65, 0.9),
+		"border_color": Color(1.0, 0.80, 0.92, 1.0)
 	},
 	"05_inside_cell": {
 		"n": 5,
 		"title": "رحلة داخل الخلية",
-		"subtitle": "(من نقطة ماء إلى العضيات)",
 		"icon": "res://assets/ui/icons/exp_cell_diagram.png",
-		"bg_texture": "res://assets/ui/cards/card_bg_cyan.png"
+		"bg_texture": "res://assets/ui/cards/card_bg_cyan.png",
+		"outline_color": Color(0.02, 0.33, 0.39, 1),
+		"badge_color": Color(0.04, 0.42, 0.50, 1),
+		"glow_color": Color(0.05, 0.95, 0.95, 0.9),
+		"border_color": Color(0.70, 1.0, 1.0, 1.0)
 	},
 	"06_electric_circuits": {
 		"n": 6,
 		"title": "الدوائر الكهربائية",
-		"subtitle": "(بناء وفحص الدوائر - قانون أوم)",
 		"icon": "res://assets/ui/icons/exp_electric_circuit.png",
-		"bg_texture": "res://assets/ui/cards/card_bg_purple.png"
+		"bg_texture": "res://assets/ui/cards/card_bg_purple.png",
+		"outline_color": Color(0.31, 0.08, 0.41, 1),
+		"badge_color": Color(0.42, 0.12, 0.55, 1),
+		"glow_color": Color(0.85, 0.40, 1.0, 0.9),
+		"border_color": Color(0.92, 0.78, 1.0, 1.0)
 	}
 }
 
 var is_selected: bool = false
 var hover_tw: Tween
+var pulse_tw: Tween
 
 func _ready() -> void:
 	mouse_entered.connect(_on_hover)
@@ -81,12 +99,21 @@ func _apply() -> void:
 	if cfg.is_empty():
 		return
 
+	var outline_col: Color = cfg.get("outline_color", Color(0.04, 0.08, 0.18, 1))
+	var badge_col: Color = cfg.get("badge_color", Color(0.12, 0.28, 0.65, 1))
+
 	if number_label:
 		number_label.text = str(cfg.get("n", card_number))
+		number_label.add_theme_color_override("font_color", badge_col)
+
 	if title_label:
 		title_label.text = cfg.get("title", "")
-	if subtitle_label:
-		subtitle_label.text = cfg.get("subtitle", "")
+		title_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+		title_label.add_theme_color_override("font_outline_color", outline_col)
+		title_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+		title_label.add_theme_constant_override("outline_size", 7)
+		title_label.add_theme_constant_override("shadow_offset_y", 2)
+		title_label.add_theme_font_size_override("font_size", 23)
 
 	var icon_path: String = cfg.get("icon", "")
 	if icon_rect and icon_path != "" and ResourceLoader.exists(icon_path):
@@ -96,39 +123,103 @@ func _apply() -> void:
 	if card_bg and bg_path != "" and ResourceLoader.exists(bg_path):
 		card_bg.texture = load(bg_path)
 
+	if select_border:
+		var sb: StyleBoxFlat
+		var current_sb = select_border.get_theme_stylebox("panel")
+		if current_sb is StyleBoxFlat:
+			sb = current_sb.duplicate()
+		else:
+			sb = StyleBoxFlat.new()
+			sb.bg_color = Color(1, 1, 1, 0)
+			sb.border_width_left = 3
+			sb.border_width_top = 3
+			sb.border_width_right = 3
+			sb.border_width_bottom = 3
+			sb.corner_radius_top_left = 22
+			sb.corner_radius_top_right = 22
+			sb.corner_radius_bottom_right = 22
+			sb.corner_radius_bottom_left = 22
+			sb.expand_margin_left = 3.0
+			sb.expand_margin_top = 3.0
+			sb.expand_margin_right = 3.0
+			sb.expand_margin_bottom = 3.0
+			sb.shadow_size = 14
+		
+		sb.border_color = cfg.get("border_color", Color(1, 1, 1, 0.95))
+		sb.shadow_color = cfg.get("glow_color", Color(0.2, 0.75, 1.0, 0.8))
+		select_border.add_theme_stylebox_override("panel", sb)
+
 func set_selected(sel: bool) -> void:
 	is_selected = sel
-	if select_border:
-		select_border.visible = sel
 	
+	if hover_tw and hover_tw.is_valid():
+		hover_tw.kill()
+	if pulse_tw and pulse_tw.is_valid():
+		pulse_tw.kill()
+
 	if sel:
-		scale = Vector2(1.04, 1.04)
+		z_index = 5
+		if select_border:
+			select_border.visible = true
+			select_border.modulate.a = 1.0
+		
+		# Animate entrance to selected state, then start gentle pulse
+		var tw = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(self, "scale", Vector2(1.05, 1.05), 0.18)
+		tw.tween_callback(_start_selection_pulse)
 	else:
-		scale = Vector2(1.0, 1.0)
+		z_index = 0
+		if select_border:
+			select_border.visible = false
+		var tw = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(self, "scale", Vector2(1.0, 1.0), 0.18)
+
+func _start_selection_pulse() -> void:
+	if not is_selected:
+		return
+	if pulse_tw and pulse_tw.is_valid():
+		pulse_tw.kill()
+	pulse_tw = create_tween().set_loops()
+	pulse_tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pulse_tw.tween_property(self, "scale", Vector2(1.06, 1.06), 0.9)
+	if select_border:
+		pulse_tw.parallel().tween_property(select_border, "modulate:a", 0.75, 0.9)
+	pulse_tw.tween_property(self, "scale", Vector2(1.04, 1.04), 0.9)
+	if select_border:
+		pulse_tw.parallel().tween_property(select_border, "modulate:a", 1.0, 0.9)
 
 func _on_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.pressed:
 		card_clicked.emit(experiment_id)
-		if AudioManager:
-			AudioManager.play_sfx("button_click")
+		if hover_tw and hover_tw.is_valid():
+			hover_tw.kill()
+		if pulse_tw and pulse_tw.is_valid():
+			pulse_tw.kill()
 		var tw = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tw.tween_property(self, "scale", Vector2(0.95, 0.95), 0.07)
-		var target_scale = Vector2(1.06, 1.06) if is_selected else Vector2(1.03, 1.03)
+		var target_scale = Vector2(1.07, 1.07) if is_selected else Vector2(1.04, 1.04)
 		tw.tween_property(self, "scale", target_scale, 0.12)
-		var rest_scale = Vector2(1.04, 1.04) if is_selected else Vector2(1.0, 1.0)
-		tw.tween_property(self, "scale", rest_scale, 0.09)
+		tw.tween_callback(func():
+			if is_selected:
+				_start_selection_pulse()
+		)
 
 func _on_hover() -> void:
+	if pulse_tw and pulse_tw.is_valid():
+		pulse_tw.kill()
 	if hover_tw and hover_tw.is_valid():
 		hover_tw.kill()
 	hover_tw = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	hover_tw.tween_property(self, "scale", Vector2(1.06, 1.06), 0.14)
+	var target_scale = Vector2(1.08, 1.08) if is_selected else Vector2(1.05, 1.05)
+	hover_tw.tween_property(self, "scale", target_scale, 0.14)
 	if AudioManager:
 		AudioManager.play_sfx("button_hover")
 
 func _on_unhover() -> void:
 	if hover_tw and hover_tw.is_valid():
 		hover_tw.kill()
-	hover_tw = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	var rest_scale = Vector2(1.04, 1.04) if is_selected else Vector2(1.0, 1.0)
-	hover_tw.tween_property(self, "scale", rest_scale, 0.14)
+	if is_selected:
+		_start_selection_pulse()
+	else:
+		var tw = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(self, "scale", Vector2(1.0, 1.0), 0.14)

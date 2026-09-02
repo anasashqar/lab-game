@@ -3,20 +3,24 @@
 [ext_resource type="Script" path="res://src/ui/components/experiment_card.gd" id="1_expcard"]
 [ext_resource type="Texture2D" path="res://assets/ui/cards/card_bg_blue.png" id="2_bg"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/exp_paper_boat.png" id="3_icon"]
-[ext_resource type="FontFile" path="res://assets/fonts/koodb.ttf" id="4_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/Cairo-Bold.ttf" id="4_font"]
 
 [sub_resource type="StyleBoxFlat" id="SB_select"]
 bg_color = Color(1, 1, 1, 0)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(1, 0.95, 0.15, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.95)
 corner_radius_top_left = 22
 corner_radius_top_right = 22
 corner_radius_bottom_right = 22
 corner_radius_bottom_left = 22
-shadow_color = Color(1, 0.9, 0.1, 0.95)
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+shadow_color = Color(0.2, 0.75, 1, 0.8)
 shadow_size = 14
 
 [sub_resource type="StyleBoxFlat" id="SB_num_badge"]
@@ -25,22 +29,22 @@ border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.65, 0.82, 1, 1)
+border_color = Color(0.65, 0.85, 1, 1)
 corner_radius_top_left = 22
 corner_radius_top_right = 22
 corner_radius_bottom_right = 22
 corner_radius_bottom_left = 22
-shadow_color = Color(0, 0, 0, 0.45)
-shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 4
 shadow_offset = Vector2(0, 2)
 
 [node name="ExperimentCard" type="Control"]
-custom_minimum_size = Vector2(212, 290)
+custom_minimum_size = Vector2(212, 268)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 212.0
-offset_bottom = 290.0
-pivot_offset = Vector2(106, 145)
+offset_bottom = 268.0
+pivot_offset = Vector2(106, 134)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 0
@@ -73,22 +77,44 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("SB_select")
 
-[node name="BadgePanel" type="PanelContainer" parent="."]
+[node name="IconRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 66.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BadgePanel" type="Panel" parent="."]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 1
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 52.0
-offset_bottom = 52.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 50.0
+offset_bottom = 50.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("SB_num_badge")
 
 [node name="NumberLabel" type="Label" parent="BadgePanel"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("4_font")
-theme_override_colors/font_color = Color(0.08, 0.16, 0.45, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.12, 0.28, 0.65, 1)
+theme_override_font_sizes/font_size = 22
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -97,13 +123,12 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 52.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = 68.0
+offset_left = 48.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = 76.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_constants/separation = -2
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="TextContainer"]
@@ -111,43 +136,13 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("4_font")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.18, 1)
 theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 23
 text = "الطفو"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="SubtitleLabel" type="Label" parent="TextContainer"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("4_font")
-theme_override_colors/font_color = Color(1, 1, 0.88, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 12
-text = "(تجربة أرخميدس)"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="IconRect" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 70.0
-offset_right = -12.0
-offset_bottom = -12.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("3_icon")
-expand_mode = 1
-stretch_mode = 5
