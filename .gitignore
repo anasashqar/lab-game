@@ -1,3 +1,34 @@
-# Godot 4+ specific ignores
+# Godot 4+ cache and imported files
 .godot/
 /android/
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.swp
+*~
+temp/
+tmp/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Export builds & packages
+/build/
+/export/
+/dist/
+*.apk
+*.aab
+*.exe
+*.zip
+*.pck
+
+# Crash logs and debug traces
+*.log
