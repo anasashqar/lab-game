@@ -4,6 +4,7 @@ signal card_clicked(experiment_id: String)
 
 @export var experiment_id: String = ""
 @export var card_number: int = 1
+@export var title_font_size: int = 23
 
 @onready var card_bg: TextureRect         = $CardBg
 @onready var select_border: Panel         = $SelectBorder
@@ -77,6 +78,8 @@ const CONFIGS: Dictionary = {
 var is_selected: bool = false
 var hover_tw: Tween
 var pulse_tw: Tween
+var stars_box: PanelContainer
+var star_labels: Array[Label] = []
 
 func _ready() -> void:
 	mouse_entered.connect(_on_hover)
@@ -113,7 +116,7 @@ func _apply() -> void:
 		title_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 		title_label.add_theme_constant_override("outline_size", 7)
 		title_label.add_theme_constant_override("shadow_offset_y", 2)
-		title_label.add_theme_font_size_override("font_size", 23)
+		title_label.add_theme_font_size_override("font_size", title_font_size)
 
 	var icon_path: String = cfg.get("icon", "")
 	if icon_rect and icon_path != "" and ResourceLoader.exists(icon_path):
@@ -122,6 +125,8 @@ func _apply() -> void:
 	var bg_path: String = cfg.get("bg_texture", "")
 	if card_bg and bg_path != "" and ResourceLoader.exists(bg_path):
 		card_bg.texture = load(bg_path)
+
+	_update_stars(outline_col)
 
 	if select_border:
 		var sb: StyleBoxFlat
@@ -223,3 +228,52 @@ func _on_unhover() -> void:
 	else:
 		var tw = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		tw.tween_property(self, "scale", Vector2(1.0, 1.0), 0.14)
+
+
+# شريط النجوم أسفل البطاقة (من بيانات الحفظ)
+func _update_stars(outline_col: Color) -> void:
+	if stars_box == null:
+		if icon_rect:
+			icon_rect.offset_bottom = -64.0
+		stars_box = PanelContainer.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.02, 0.07, 0.24, 0.55)
+		sb.set_corner_radius_all(20)
+		sb.border_color = Color(1, 1, 1, 0.25)
+		sb.set_border_width_all(2)
+		sb.content_margin_left = 14
+		sb.content_margin_right = 14
+		sb.content_margin_top = -2
+		sb.content_margin_bottom = 0
+		stars_box.add_theme_stylebox_override("panel", sb)
+		stars_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stars_box.anchor_left = 0.5
+		stars_box.anchor_right = 0.5
+		stars_box.anchor_top = 1.0
+		stars_box.anchor_bottom = 1.0
+		stars_box.offset_left = -70.0
+		stars_box.offset_right = 70.0
+		stars_box.offset_top = -58.0
+		stars_box.offset_bottom = -14.0
+		stars_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		add_child(stars_box)
+		var row := HBoxContainer.new()
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", 6)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stars_box.add_child(row)
+		for i in 3:
+			var l := Label.new()
+			l.text = "★"
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			l.add_theme_font_size_override("font_size", 30)
+			l.add_theme_constant_override("outline_size", 6)
+			row.add_child(l)
+			star_labels.append(l)
+	var earned := 0
+	if SaveSystem:
+		earned = int(SaveSystem.get_experiment_data(experiment_id).get("stars", 0))
+	for i in star_labels.size():
+		var on := i < earned
+		star_labels[i].add_theme_color_override("font_color", Color(1.0, 0.82, 0.15) if on else Color(0.20, 0.35, 0.70, 0.9))
+		star_labels[i].add_theme_color_override("font_outline_color", Color(0.55, 0.30, 0.0) if on else outline_col.darkened(0.3))

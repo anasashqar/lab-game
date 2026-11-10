@@ -6,6 +6,7 @@ signal experiment_started(experiment_id: String)
 signal experiment_finished(experiment_id: String, stars: int)
 
 var current_experiment_id: String = ""
+var last_experiment_id: String = ""
 
 # قائمة مسارات التجارب
 const EXPERIMENTS: Dictionary = {
@@ -63,6 +64,7 @@ func open_main_menu() -> void:
 func start_experiment(exp_id: String) -> void:
 	if EXPERIMENTS.has(exp_id):
 		current_experiment_id = exp_id
+		last_experiment_id = exp_id
 		experiment_started.emit(exp_id)
 		change_scene(EXPERIMENTS[exp_id]["scene_path"])
 	else:
